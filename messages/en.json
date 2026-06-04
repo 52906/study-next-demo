@@ -1,0 +1,274 @@
+{
+  "Common": {
+    "brand": "Northstar Outfitters",
+    "currency": "USD",
+    "shipsTo": "Ships to",
+    "inStock": "{count} in stock",
+    "free": "Free",
+    "addedToCart": "Added to cart",
+    "addToCart": "Add to cart"
+  },
+  "Nav": {
+    "home": "Home",
+    "products": "Products",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "account": "Account",
+    "learn": "Interview Notes",
+    "switchToZh": "中文",
+    "switchToEn": "EN"
+  },
+  "Footer": {
+    "description": "A practical Next.js ecommerce demo for learning App Router, RSC, SEO, auth, payment flow, and deployment talking points.",
+    "practiceRoutes": "Practice routes",
+    "productListing": "Product listing with filters",
+    "interviewNotes": "Interview notes",
+    "independentSignals": "Independent site signals",
+    "independentSignalsBody": "SEO metadata, structured data, sitemap, robots, localized routes, and Stripe-style webhook simulation."
+  },
+  "Home": {
+    "badge": "Global shipping from 5 warehouses",
+    "title": "Build a Next.js store that sounds like real interview experience.",
+    "subtitle": "Practice App Router, Server Components, caching, SEO, i18n, cart state, checkout handlers, and product storytelling in one cross-border ecommerce demo.",
+    "browseProducts": "Browse products",
+    "viewNotes": "View interview notes",
+    "learningMap": "Ecommerce learning map",
+    "mapItems": {
+      "0": "Static home and product pages with revalidation",
+      "1": "Dynamic cart and order pages for personalized data",
+      "2": "Metadata, sitemap, robots, and JSON-LD for SEO",
+      "3": "Route handlers for checkout and payment webhooks"
+    },
+    "featuredEyebrow": "Featured products",
+    "featuredTitle": "Independent site catalog",
+    "viewAll": "View all products →",
+    "signals": {
+      "0": { "value": "2.4s", "label": "Target LCP after image optimization" },
+      "1": { "value": "14", "label": "Localized landing pages planned" },
+      "2": { "value": "5", "label": "Warehouses for fulfillment messaging" }
+    },
+    "loadingSignals": "Loading signals..."
+  },
+  "ProductsPage": {
+    "metaTitle": "Products",
+    "metaDescription": "Cross-border ecommerce product listing with filters, search params, and ISR.",
+    "title": "Products",
+    "sidebar": "This page reads searchParams on the server, so filters are shareable URLs and stay friendly to crawlers.",
+    "searchLabel": "Search catalog",
+    "searchPlaceholder": "jacket, pack, linen",
+    "eyebrow": "Server rendered catalog",
+    "found": "{count} products found",
+    "revalidateNote": "Revalidated every 30 minutes for ISR-style product freshness."
+  },
+  "Categories": {
+    "all": "All products",
+    "apparel": "Apparel",
+    "gear": "Travel gear",
+    "home": "Home & lifestyle"
+  },
+  "ProductDetail": {
+    "shipsTo": "Ships to",
+    "pdpEyebrow": "Product detail page",
+    "pdpTitle": "SEO content and SKU specs",
+    "related": "Related products"
+  },
+  "CartPage": {
+    "metaTitle": "Cart",
+    "metaDescription": "Client-side cart with localStorage inside a Next.js App Router project.",
+    "eyebrow": "Client Component boundary",
+    "title": "Shopping cart",
+    "description": "The page shell is a Server Component. The cart itself is a Client Component because it reads localStorage and handles click events.",
+    "emptyTitle": "Your cart is empty",
+    "emptyBody": "Add a product to practice client state, localStorage, and checkout handoff.",
+    "browseProducts": "Browse products",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "tax": "Estimated tax",
+    "total": "Total",
+    "continueCheckout": "Continue to checkout"
+  },
+  "CheckoutPage": {
+    "metaTitle": "Checkout",
+    "metaDescription": "Simulated checkout that posts to a Next.js Route Handler.",
+    "eyebrow": "Route Handler checkout",
+    "title": "Checkout",
+    "description": "Submit this form to simulate creating a Stripe Checkout session. In production, validate inventory, create an order, and redirect to Stripe.",
+    "shippingTitle": "Shipping details",
+    "name": "Name",
+    "email": "Email",
+    "address": "Address",
+    "country": "Country",
+    "paymentMode": "Payment mode",
+    "stripe": "Stripe Checkout simulation",
+    "cod": "Manual invoice",
+    "previewTitle": "Payment preview",
+    "previewBody": "This route handler simulates creating a Stripe checkout session and returns an order id.",
+    "items": "Items",
+    "total": "Total",
+    "submitting": "Creating order...",
+    "submit": "Place demo order"
+  },
+  "OrderPage": {
+    "metaTitle": "Order detail",
+    "metaDescription": "Dynamic order detail page for personalized ecommerce data.",
+    "eyebrow": "Dynamic rendering",
+    "title": "Order {id}",
+    "description": "This page represents user-specific data. It is marked dynamic so it can read request-time status, cookies, or database state.",
+    "payment": "Payment",
+    "processing": "Processing",
+    "pending": "Pending",
+    "fulfillment": "Fulfillment",
+    "fulfillmentValue": "Picking from nearest warehouse",
+    "nextStep": "Next step",
+    "nextStepValue": "Webhook confirms payment",
+    "continueShopping": "Continue shopping"
+  },
+  "AccountPage": {
+    "metaTitle": "Account",
+    "metaDescription": "Demo account page showing authentication and server-side authorization in Next.js.",
+    "eyebrow": "Auth.js placeholder",
+    "title": "Account center",
+    "description": "This page uses a server-only mock session. Replacing it with Auth.js or JWT cookies is the next production step.",
+    "signedInAs": "Signed in as",
+    "role": "Role",
+    "tier": "Tier"
+  },
+  "LearnPage": {
+    "metaTitle": "Next.js Interview Notes",
+    "metaDescription": "Interview notes mapped to the ecommerce demo implementation.",
+    "eyebrow": "Interview preparation",
+    "title": "Explain Next.js through this project",
+    "description": "Each card maps one feature in the demo to a common interview question. Use the project as evidence instead of reciting isolated concepts.",
+    "notes": {
+      "0": {
+        "title": "App Router file conventions",
+        "answer": "Use layout for shared UI, page for route content, loading for Suspense fallback, error for client error boundaries, and route for Web API handlers."
+      },
+      "1": {
+        "title": "Server Components vs Client Components",
+        "answer": "Server Components fetch data and keep secrets off the client bundle. Client Components are only needed for state, effects, event handlers, or browser APIs such as localStorage."
+      },
+      "2": {
+        "title": "SSG, ISR, SSR, CSR",
+        "answer": "Product marketing pages are good static or revalidated pages. Cart, checkout, and order pages are dynamic because they depend on user state. Cart interactions are client-side."
+      },
+      "3": {
+        "title": "SEO for independent ecommerce sites",
+        "answer": "Use metadata, canonical URLs, alternate language URLs, Open Graph images, sitemap, robots, and Product JSON-LD."
+      },
+      "4": {
+        "title": "Route Handlers",
+        "answer": "Route Handlers run on the server using Request and Response APIs. They are suitable for checkout creation, webhooks, and server-only integrations."
+      },
+      "5": {
+        "title": "Performance talking points",
+        "answer": "Use next/image, keep interactive islands small, stream slow sections with Suspense, cache stable data, and keep personalized pages dynamic."
+      },
+      "6": {
+        "title": "next-intl and middleware",
+        "answer": "Middleware negotiates locale from cookie and Accept-Language, redirects bare paths to a locale prefix, and next-intl loads messages per request for Server and Client Components."
+      }
+    }
+  },
+  "NotFound": {
+    "eyebrow": "404",
+    "title": "Page not found",
+    "description": "The product, locale, or route you requested does not exist.",
+    "back": "Back to catalog"
+  },
+  "ErrorPage": {
+    "eyebrow": "Route error boundary",
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
+  "products": {
+    "alpine-softshell-jacket": {
+      "name": "Alpine Softshell Jacket",
+      "tagline": "Weather-ready outerwear for city and trail.",
+      "description": "A lightweight recycled nylon jacket with water resistance, breathable lining, and a packable hood. Ideal for cross-border DTC brands focused on outdoor lifestyle.",
+      "badge": "Best seller",
+      "features": ["Recycled nylon", "Packable hood", "Ships from EU/US warehouse"],
+      "specs": {
+        "material": "92% recycled nylon, 8% spandex",
+        "weight": "460g",
+        "fulfillment": "2-5 business days"
+      }
+    },
+    "merino-travel-tee": {
+      "name": "Merino Travel Tee",
+      "tagline": "Odor-resistant base layer for long-haul trips.",
+      "description": "A soft merino blend tee designed for minimalist travelers with SKU-like attributes, inventory cues, and SEO-rich content.",
+      "badge": "New colors",
+      "features": ["Merino blend", "Anti-odor", "Easy exchange"],
+      "specs": {
+        "material": "65% merino wool, 35% tencel",
+        "fit": "Regular",
+        "fulfillment": "3-7 business days"
+      }
+    },
+    "carry-on-capsule-pack": {
+      "name": "Carry-On Capsule Pack",
+      "tagline": "A 32L modular backpack for overseas fulfillment.",
+      "description": "Conversion-focused gear with modular storage, laptop protection, and clear shipping promise for independent stores.",
+      "badge": "Limited drop",
+      "features": ["32L capacity", "Laptop sleeve", "Carbon-neutral delivery"],
+      "specs": {
+        "volume": "32L",
+        "laptop": "Up to 16 inch",
+        "warranty": "Lifetime repairs"
+      }
+    },
+    "nomad-tech-organizer": {
+      "name": "Nomad Tech Organizer",
+      "tagline": "Keep adapters, cables, and cards ready for checkout.",
+      "description": "A compact accessory for cart upsell and recommended product sections in an independent ecommerce store.",
+      "badge": "Cart add-on",
+      "features": ["Elastic loops", "Passport pocket", "Ships in 24h"],
+      "specs": {
+        "size": "22 x 14 x 4 cm",
+        "material": "600D recycled polyester",
+        "fulfillment": "Next-day dispatch"
+      }
+    },
+    "linen-weekend-throw": {
+      "name": "Linen Weekend Throw",
+      "tagline": "A premium home SKU for lifestyle landing pages.",
+      "description": "A breathable linen throw for editorial ecommerce content, structured data, and multi-market pricing presentation.",
+      "badge": "Giftable",
+      "features": ["Stonewashed linen", "Gift packaging", "Localized returns"],
+      "specs": {
+        "size": "130 x 180 cm",
+        "care": "Machine washable",
+        "packaging": "Plastic-free gift box"
+      }
+    },
+    "aroma-travel-candle-set": {
+      "name": "Aroma Travel Candle Set",
+      "tagline": "Small parcel product with strong AOV bundling.",
+      "description": "A three-pack candle set for bundles, shipping restrictions, and marketing copy common in Shopify-style independent sites.",
+      "badge": "Bundle",
+      "features": ["Soy wax", "Three scents", "Bundle discount ready"],
+      "specs": {
+        "burn": "18 hours each",
+        "scents": "Cedar, citrus, rain",
+        "compliance": "CLP labeled"
+      }
+    }
+  },
+  "specLabels": {
+    "material": "Material",
+    "weight": "Weight",
+    "fulfillment": "Fulfillment",
+    "fit": "Fit",
+    "volume": "Volume",
+    "laptop": "Laptop",
+    "warranty": "Warranty",
+    "size": "Size",
+    "care": "Care",
+    "packaging": "Packaging",
+    "burn": "Burn",
+    "scents": "Scents",
+    "compliance": "Compliance"
+  }
+}
