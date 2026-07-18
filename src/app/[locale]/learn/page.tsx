@@ -22,7 +22,7 @@ export default async function LearnPage({ params }: LearnPageProps) {
   setRequestLocale(locale);
 
   const t = await getTranslations("LearnPage");
-  const noteKeys = ["0", "1", "2", "3", "4", "5", "6"] as const;
+  const noteKeys = ["0", "1", "2", "3", "4", "5", "6", "7"] as const;
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">

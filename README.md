@@ -31,6 +31,7 @@ npm run build
 - `/en/orders/ord_demo`：动态渲染，用来讲用户私有数据。
 - `/en/account`：服务端 mock session，用来替换成 Auth.js 或 JWT。
 - `/en/learn`：项目对应的 Next.js 面试笔记。
+- 首页 Hero **A/B 测试**：proxy 写入 `northstar-ab-hero` Cookie（`a` / `b`），开发环境显示 `A/B A` 徽章；QA 用 `?ab=a` 或 `?ab=b` 强制变体。
 
 ## 面试讲法
 

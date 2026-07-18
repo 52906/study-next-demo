@@ -47,7 +47,17 @@
       "1": { "value": "14", "label": "计划中的多语言落地页" },
       "2": { "value": "5", "label": "履约信息覆盖的海外仓" }
     },
-    "loadingSignals": "加载指标中..."
+    "loadingSignals": "加载指标中...",
+    "heroA": {
+      "title": "用一套 Next.js 独立站项目，讲清真实面试经验。",
+      "subtitle": "在一个跨境电商 Demo 里练习 App Router、服务端组件、缓存、SEO、国际化、购物车、结算接口与商品叙事。",
+      "primaryCta": "浏览商品"
+    },
+    "heroB": {
+      "title": "满 $150 免运费 — 本周热卖限时选购。",
+      "subtitle": "B 版测试转化向 Hero：突出优惠与行动按钮，而不是学习向标题，模拟独立站落地页 A/B 实验。",
+      "primaryCta": "查看热卖"
+    }
   },
   "ProductsPage": {
     "metaTitle": "商品列表",
@@ -168,6 +178,10 @@
       "6": {
         "title": "next-intl 与 middleware",
         "answer": "middleware 根据 Cookie 与 Accept-Language 协商 locale 并补全路径前缀；next-intl 按请求加载文案供服务端与客户端使用。"
+      },
+      "7": {
+        "title": "proxy 中的 A/B 测试",
+        "answer": "首次访问时 proxy 写入粘性 Cookie（50/50 分流），首页服务端读取后渲染 heroA 或 heroB 文案。QA 可用 ?ab=a / ?ab=b 强制变体；POST /api/ab/exposure 模拟曝光上报。"
       }
     }
   },

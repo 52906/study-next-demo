@@ -47,7 +47,17 @@
       "1": { "value": "14", "label": "Localized landing pages planned" },
       "2": { "value": "5", "label": "Warehouses for fulfillment messaging" }
     },
-    "loadingSignals": "Loading signals..."
+    "loadingSignals": "Loading signals...",
+    "heroA": {
+      "title": "Build a Next.js store that sounds like real interview experience.",
+      "subtitle": "Practice App Router, Server Components, caching, SEO, i18n, cart state, checkout handlers, and product storytelling in one cross-border ecommerce demo.",
+      "primaryCta": "Browse products"
+    },
+    "heroB": {
+      "title": "Free shipping over $150 — shop the bestsellers this week.",
+      "subtitle": "Variant B tests a conversion-first hero for independent stores: urgency, offer, and a direct CTA instead of a learning-focused headline.",
+      "primaryCta": "Shop bestsellers"
+    }
   },
   "ProductsPage": {
     "metaTitle": "Products",
@@ -168,6 +178,10 @@
       "6": {
         "title": "next-intl and middleware",
         "answer": "Middleware negotiates locale from cookie and Accept-Language, redirects bare paths to a locale prefix, and next-intl loads messages per request for Server and Client Components."
+      },
+      "7": {
+        "title": "A/B testing in proxy",
+        "answer": "On first visit, proxy assigns a sticky hero variant cookie (50/50). The home page reads it server-side and renders heroA vs heroB copy. Use ?ab=a or ?ab=b to force a variant in QA; POST /api/ab/exposure simulates analytics."
       }
     }
   },
