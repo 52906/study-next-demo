@@ -1,0 +1,10 @@
+# Server Component 读文件示例
+
+这段文字来自项目里的本地 .txt 文件，
+由服务端组件通过 async/await + fs.readFile 读取后渲染。
+
+要点：
+1. 没有 "use client"，默认就是 Server Component
+2. 可以直接用 Node.js API（fs、path）
+3. 读文件逻辑不会打进客户端 JS 包
+4. 页面里用 await 等数据就绪后再输出 HTML

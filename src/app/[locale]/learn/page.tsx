@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { TextFileReader } from "@/components/text-file-reader";
 
 type LearnPageProps = {
   params: Promise<{ locale: string }>;
@@ -26,6 +27,7 @@ export default async function LearnPage({ params }: LearnPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
+      99999
       <div className="rounded-[2rem] bg-white p-8 shadow-sm">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
           {t("eyebrow")}
@@ -33,6 +35,11 @@ export default async function LearnPage({ params }: LearnPageProps) {
         <h1 className="mt-4 text-4xl font-semibold">{t("title")}</h1>
         <p className="mt-4 max-w-3xl leading-7 text-slate-600">{t("description")}</p>
       </div>
+    6666
+      <div className="mt-8">
+        <TextFileReader />
+      </div>
+
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {noteKeys.map((key) => (
           <article key={key} className="rounded-3xl border border-slate-200 bg-white p-6">
