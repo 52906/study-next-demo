@@ -4,19 +4,23 @@
 
 相关代码：
 
-| 职责 | 文件 |
-|---|---|
-| 分流（写粘性 Cookie） | `src/proxy.ts` |
-| 实验常量 / 分组函数 | `src/lib/ab-testing.ts` |
-| 按变体渲染首页 Hero | `src/components/hero-ab-section.tsx` |
-| 浏览器 SDK 初始化 + 曝光 | `src/instrumentation-client.ts` |
-| 主 CTA 点击 | `src/components/hero-primary-cta.tsx` |
-| 曝光备份 API | `src/app/api/ab/exposure/route.ts` |
-| 服务端 PostHog | `src/lib/posthog-server.ts` |
+
+| 职责               | 文件                                    |
+| ---------------- | ------------------------------------- |
+| 分流（写粘性 Cookie）   | `src/proxy.ts`                        |
+| 实验常量 / 分组函数      | `src/lib/ab-testing.ts`               |
+| 按变体渲染首页 Hero     | `src/components/hero-ab-section.tsx`  |
+| 浏览器 SDK 初始化 + 曝光 | `src/instrumentation-client.ts`       |
+| 主 CTA 点击         | `src/components/hero-primary-cta.tsx` |
+| 曝光备份 API         | `src/app/api/ab/exposure/route.ts`    |
+| 服务端 PostHog      | `src/lib/posthog-server.ts`           |
+
 
 实验名：`home-hero-cta`。对照 A = 学习向标题「浏览商品」；实验 B = 转化向标题「查看热卖」。
 
 ---
+
+
 
 ## 1. 30 秒开场（先说这个）
 
@@ -29,15 +33,21 @@
 
 ---
 
+
+
 ## 2. 埋点是什么，高级前端要懂哪一层
+
+
 
 ### 2.1 三层事件
 
-| 类型 | 谁产生 | 本项目例子 | 面试怎么说 |
-|---|---|---|---|
-| 自动采集 Autocapture | SDK 自己抓点击、输入、页面离开 | `clicked link with text "浏览商品"`、`Pageview`、`Pageleave` | 接入快，适合排障；事件名不稳定，不好做实验指标 |
-| 自定义事件 Custom | 业务代码 `capture(name, props)` | `experiment_exposure`、`hero_cta_clicked` | 实验、漏斗、GMV 必须用这个，名字自己定、属性自己带 |
-| 服务端事件 | Route Handler / webhook 用 Node SDK | `/api/ab/exposure` 里的 `posthog-node` | 支付成功、库存校验等不能信浏览器 |
+
+| 类型               | 谁产生                                | 本项目例子                                                  | 面试怎么说                       |
+| ---------------- | ---------------------------------- | ------------------------------------------------------ | --------------------------- |
+| 自动采集 Autocapture | SDK 自己抓点击、输入、页面离开                  | `clicked link with text "浏览商品"`、`Pageview`、`Pageleave` | 接入快，适合排障；事件名不稳定，不好做实验指标     |
+| 自定义事件 Custom     | 业务代码 `capture(name, props)`        | `experiment_exposure`、`hero_cta_clicked`               | 实验、漏斗、GMV 必须用这个，名字自己定、属性自己带 |
+| 服务端事件            | Route Handler / webhook 用 Node SDK | `/api/ab/exposure` 里的 `posthog-node`                   | 支付成功、库存校验等不能信浏览器            |
+
 
 面试官如果问「为什么不全部用自动点击」：自动点击的文案一改，历史事件就断了；A/B 的分母必须是「看到实验」而不是「点过任意链接」。
 
@@ -64,6 +74,8 @@
 
 ---
 
+
+
 ## 3. A/B 测试到底在测什么
 
 A/B 不是「做两个页面玩玩」，是一次受控实验：
@@ -77,6 +89,8 @@ A/B 不是「做两个页面玩玩」，是一次受控实验：
 QA 强制变体：`?ab=a` 或 `?ab=b`，proxy 会覆盖 Cookie。这是验收手段，不是线上分流。
 
 ---
+
+
 
 ## 4. 本项目的链路（对着代码讲）
 
@@ -101,26 +115,30 @@ QA 强制变体：`?ab=a` 或 `?ab=b`，proxy 会覆盖 Cookie。这是验收手
 - Edge / proxy 阶段就能写 Cookie，后面 RSC 用 `cookies()` 读，**首屏就是对的那一版**。
 - 代价：`cookies()` 让这段 Hero **无法静态 ISR**，该请求走动态渲染。面试要主动说这个 trade-off：个性化实验和全页静态是冲突的；可以把实验区块动态、其余仍静态，用 Suspense 包住 Hero（首页已经这样做了）。
 
-为什么曝光放在 **`instrumentation-client.ts` 的 `loaded`**，而不是普通 `useEffect`：
+为什么曝光放在 `instrumentation-client.ts` **的** `loaded`，而不是普通 `useEffect`：
 
 - Next.js 15.3+ / 16 的 `instrumentation-client` 在 **文档加载后、React hydrate 前** 执行，适合 SDK init。
-- Pageview / Autocapture 已经从这份 init 出去了，自定义事件必须打到 **同一份 `posthog-js` 单例**。组件里再 `import posthog from 'posthog-js'` 在打包后可能是另一份未 init 的拷贝，`capture` 会静默丢失。
+- Pageview / Autocapture 已经从这份 init 出去了，自定义事件必须打到 **同一份** `posthog-js` **单例**。组件里再 `import posthog from 'posthog-js'` 在打包后可能是另一份未 init 的拷贝，`capture` 会静默丢失。
 - 开发模式 React Strict Mode 会 mount → cleanup → mount。`useEffect` 里 `await` 后再 `capture`，第一次的 `cancelled=true` 会把上报吞掉。所以曝光改到 init `loaded`，点击用同步 `window.posthog.capture`。
 
 `window.posthog = posthog` 就是为了让按钮点击和 init 共用一个实例。
 
 ---
 
+
+
 ## 5. 和「PostHog Experiments / Feature Flag」的区别
 
 面试常问：为什么自己写 Cookie，不用平台的 Feature Flag？
 
-| | 本项目（服务端 Cookie） | 平台 Flag（posthog.getFeatureFlag） |
-|---|---|---|
-| 谁分组 | 自己的 proxy，50/50 | PostHog 按用户、百分比、条件 |
-| 首屏 | 服务端直接渲染，无闪烁 | 纯客户端取 Flag 容易闪；要 bootstrap / 服务端拉 Flag |
-| 和 RSC | 天然适合 `cookies()` | 要在服务端用 `posthog-node` 取 Flag，再传入页面 |
-| 适用 | 面试、SSR 独立站、实验面小 | 多实验、定向人群、远程开关 |
+
+|       | 本项目（服务端 Cookie）  | 平台 Flag（posthog.getFeatureFlag）        |
+| ----- | ---------------- | -------------------------------------- |
+| 谁分组   | 自己的 proxy，50/50  | PostHog 按用户、百分比、条件                     |
+| 首屏    | 服务端直接渲染，无闪烁      | 纯客户端取 Flag 容易闪；要 bootstrap / 服务端拉 Flag |
+| 和 RSC | 天然适合 `cookies()` | 要在服务端用 `posthog-node` 取 Flag，再传入页面     |
+| 适用    | 面试、SSR 独立站、实验面小  | 多实验、定向人群、远程开关                          |
+
 
 两者都是 A/B。本项目选 Cookie 是为了讲清 **SSR 分流 + 无闪烁**，这是高级前端考点；不是否定 Feature Flag。
 
@@ -128,12 +146,14 @@ QA 强制变体：`?ab=a` 或 `?ab=b`，proxy 会覆盖 Cookie。这是验收手
 
 ---
 
+
+
 ## 6. Next.js 相关考点（容易被追问）
 
-**Q：Token 为什么是 `NEXT_PUBLIC_`？**  
+**Q：Token 为什么是** `NEXT_PUBLIC_`**？**  
 浏览器 SDK 必须能读。Project Token 本来就设计为可暴露（写入权限受项目域名/配置约束）。真正的 secret 是 Personal API Key，不能放 `NEXT_PUBLIC_`。
 
-**Q：为什么还要 `posthog-node`？**  
+**Q：为什么还要** `posthog-node`**？**  
 支付 webhook、空车校验、服务端下单这些事件浏览器可以伪造。Node SDK 要 `flushAt: 1` + `await shutdown()`，否则 Serverless 进程结束事件还在队列里。
 
 **Q：多语言怎么分析？**  
@@ -147,30 +167,32 @@ PostHog 偏产品和实验；Web Vitals 偏性能；Sentry 偏报错。高级前
 
 ---
 
+
+
 ## 7. 面试官可能追问的坑（本项目真实遇到过）
 
-1. **Activity 里有 click，没有 `experiment_exposure`**  
-   Autocapture ≠ 自定义事件。自动点击只能证明 SDK 通了。
-
-2. **组件 `capture` 不生效，Pageview 正常**  
-   两份 `posthog-js`。必须以 init 那份为准（`loaded` + `window.posthog`）。
-
-3. **Strict Mode 把曝光取消了**  
-   不要把「等待 SDK」做成 `useEffect` + `cancelled` 再上报。Init 回调或同步点击更稳。
-
-4. **用 sessionStorage 去重，第一次没发出去，以后再也不发**  
-   去重必须发生在确认发送成功之后，否则是毒丸。
-
-5. **搜事件名下拉是空的**  
-   PostHog 只索引已经 ingest 过的事件名。没打出去的事件，搜索一定是 No results。
+1. **Activity 里有 click，没有** `experiment_exposure`
+  Autocapture ≠ 自定义事件。自动点击只能证明 SDK 通了。
+2. **组件** `capture` **不生效，Pageview 正常**
+  两份 `posthog-js`。必须以 init 那份为准（`loaded` + `window.posthog`）。
+3. **Strict Mode 把曝光取消了**
+  不要把「等待 SDK」做成 `useEffect` + `cancelled` 再上报。Init 回调或同步点击更稳。
+4. **用 sessionStorage 去重，第一次没发出去，以后再也不发**
+  去重必须发生在确认发送成功之后，否则是毒丸。
+5. **搜事件名下拉是空的**
+  PostHog 只索引已经 ingest 过的事件名。没打出去的事件，搜索一定是 No results。
 
 ---
+
+
 
 ## 8. 两分钟口述稿（背这个结构）
 
 「我做的是跨境独立站 Demo 的首页 Hero A/B。假设是转化文案能不能提升进目录的点击率。分流在 Next 16 的 proxy 里做，新用户 50/50 写粘性 Cookie，QA 可以用 query 强制。渲染在 Server Component 读 Cookie，保证首屏 HTML 就是对应变体，没有客户端闪烁；代价是这段不能 ISR，所以用 Suspense 把它从页面其它部分拆开。测量用 PostHog：`instrumentation-client` 里 init，首页 loaded 打 `experiment_exposure` 作为分母，主按钮打 `hero_cta_clicked` 作为分子，漏斗按 `variant` breakdown。自动采集的 click 只用来排障，不当实验指标。自定义事件必须打在 init 的同一实例上，否则会静默丢失。」
 
 ---
+
+
 
 ## 9. 本地怎么验（防止面试被问「你跑过吗」）
 
@@ -188,9 +210,12 @@ NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 
 ---
 
+
+
 ## 10. 如果还要往下做（加分项，说得出即可）
 
 - 加购、结算、webhook 支付成功接到同一条漏斗，看 B 组是否真的带来 GMV，而不只是点击。
 - `identify(userId)` 登录后把匿名 distinct_id 合并；登出 `reset()`。
 - 同源反代降低广告拦截。
 - 实验结束：删分流，把胜出文案写死进 `messages`，避免 Cookie 永久个性化拖累缓存。
+
