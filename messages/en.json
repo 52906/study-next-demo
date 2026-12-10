@@ -181,7 +181,7 @@
       },
       "7": {
         "title": "A/B testing in proxy",
-        "answer": "On first visit, proxy assigns a sticky hero variant cookie (50/50). The home page reads it server-side and renders heroA vs heroB copy. Use ?ab=a or ?ab=b to force a variant in QA; POST /api/ab/exposure simulates analytics."
+        "answer": "On first visit, proxy assigns a sticky hero cookie (50/50). The home page reads it on the server and renders heroA vs heroB with no client flicker. Exposure is experiment_exposure, the primary CTA is hero_cta_clicked, broken down by variant. Force a variant in QA with ?ab=a or ?ab=b."
       }
     }
   },

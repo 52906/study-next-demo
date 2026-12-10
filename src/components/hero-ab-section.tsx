@@ -5,7 +5,7 @@
  * 1. 读取 proxy 写入的 Cookie（northstar-ab-hero）
  * 2. variant === "a" → messages 里 Home.heroA（学习向标题）
  *    variant === "b" → messages 里 Home.heroB（转化向标题 + 不同 CTA）
- * 3. 挂载 AbExposureTracker：客户端上报「用户看到了这一版」
+ * 3. AbExposureTracker 上报 experiment_exposure；HeroPrimaryCta 上报点击
  *
  * 注意：使用 cookies() 会使该组件所在请求走动态渲染，无法对 Hero 做静态 ISR。
  */
@@ -20,6 +20,7 @@ import {
 } from "@/lib/ab-testing";
 import { AbExposureTracker } from "@/components/ab-exposure-tracker";
 import { AbVariantBadge } from "@/components/ab-variant-badge";
+import { HeroPrimaryCta } from "@/components/hero-primary-cta";
 
 export async function HeroAbSection() {
   const cookieStore = await cookies();
@@ -49,12 +50,7 @@ export async function HeroAbSection() {
               {copy.subtitle}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/products"
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950"
-              >
-                {copy.primaryCta}
-              </Link>
+              <HeroPrimaryCta variant={variant}>{copy.primaryCta}</HeroPrimaryCta>
               <Link
                 href="/learn"
                 className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white"

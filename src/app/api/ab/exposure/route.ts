@@ -1,13 +1,14 @@
 /**
- * A/B 曝光上报接口（Demo）
+ * A/B 曝光上报接口
  *
- * 请求体示例：
- * { "experiment": "home-hero-cta", "variant": "b", "path": "/" }
- *
- * 真实项目里这里会校验签名、去重、写入数仓，而不是直接返回 JSON。
+ * 浏览器 SDK 丢事件时（广告拦截、未 init 的第二份 posthog-js），这里用 posthog-node 再记一次。
  */
 import { NextResponse } from "next/server";
 import { AB_HERO_EXPERIMENT, parseHeroVariant } from "@/lib/ab-testing";
+import {
+  createPostHogServer,
+  getPostHogDistinctId,
+} from "@/lib/posthog-server";
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as {
@@ -21,11 +22,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid exposure payload" }, { status: 400 });
   }
 
+  const path = body.path ?? "/";
+  const posthog = createPostHogServer();
+  posthog.capture({
+    distinctId: getPostHogDistinctId(request),
+    event: "experiment_exposure",
+    properties: {
+      experiment: body.experiment,
+      variant,
+      path,
+      source: "server",
+    },
+  });
+  await posthog.shutdown();
+
   return NextResponse.json({
     recorded: true,
     experiment: body.experiment,
     variant,
-    path: body.path ?? "/",
+    path,
     at: new Date().toISOString(),
   });
 }

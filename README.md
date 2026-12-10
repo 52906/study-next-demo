@@ -31,7 +31,7 @@ npm run build
 - `/en/orders/ord_demo`：动态渲染，用来讲用户私有数据。
 - `/en/account`：服务端 mock session，用来替换成 Auth.js 或 JWT。
 - `/en/learn`：项目对应的 Next.js 面试笔记。
-- 首页 Hero **A/B 测试**：proxy 写入 `northstar-ab-hero` Cookie（`a` / `b`），开发环境显示 `A/B A` 徽章；QA 用 `?ab=a` 或 `?ab=b` 强制变体。
+- 首页 Hero **A/B 测试**：proxy 写入 `northstar-ab-hero` Cookie（`a` / `b`），开发环境显示 `A/B A` 徽章；QA 用 `?ab=a` 或 `?ab=b` 强制变体。埋点与面试讲法见 [docs/frontend-analytics-ab-testing.md](docs/frontend-analytics-ab-testing.md)。
 
 ## 面试讲法
 
@@ -43,6 +43,7 @@ npm run build
 4. SEO 通过 metadata、canonical、alternate language、Open Graph、sitemap、robots 和 Product JSON-LD 组合完成。
 5. 支付流程用 Route Handler 模拟，真实项目中需要校验库存、创建订单、跳转 Stripe，并在 webhook 中验签后更新订单状态。
 6. 性能优化点包括 `next/image`、按页面选择渲染模式、缓存稳定商品数据、用 Suspense 流式展示慢数据、控制 Client Component 范围。
+7. 产品侧：PostHog 区分自动采集和自定义事件；首页 A/B 在 proxy 分流、RSC 渲染（避免闪烁），用 `experiment_exposure` 做分母、`hero_cta_clicked` 做分子。
 
 ## 后续可扩展
 

@@ -1,19 +1,17 @@
 "use client";
 
 /**
- * A/B 曝光上报（客户端，页面展示后触发一次）
- *
- * 生产环境通常会发到 GA4 / PostHog / 自建埋点，并和「点击 CTA」「下单」一起做漏斗分析。
- * 本 Demo 仅 POST 到 /api/ab/exposure 模拟记录。
+ * A/B 曝光备份上报：真正的曝光已在 instrumentation-client 的 loaded 回调发出。
+ * 这里只打自家 API，避免和 React Strict Mode 的异步 capture 互相取消。
  */
 import { useEffect } from "react";
-import { AB_HERO_EXPERIMENT } from "@/lib/ab-testing";
+import { AB_HERO_EXPERIMENT, type HeroVariant } from "@/lib/ab-testing";
 
 export function AbExposureTracker({
   variant,
   path,
 }: {
-  variant: "a" | "b";
+  variant: HeroVariant;
   path: string;
 }) {
   useEffect(() => {

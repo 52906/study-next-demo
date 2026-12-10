@@ -1,9 +1,19 @@
 /**
  * 首页 Hero A/B 实验 — 常量与工具函数
  *
- * 完整流程见：src/proxy.ts → src/components/hero-ab-section.tsx
- *            → src/components/ab-exposure-tracker.tsx → src/app/api/ab/exposure/route.ts
+ * 分流：src/proxy.ts 写入粘性 Cookie（a 对照 / b 实验）
+ * 渲染：src/components/hero-ab-section.tsx 按 Cookie 选文案
+ * 测量：src/components/ab-exposure-tracker.tsx 上报曝光到 PostHog
+ *       src/components/hero-primary-cta.tsx 上报主 CTA 点击
+ *
+ * PostHog 漏斗：experiment_exposure → hero_cta_clicked，按 hero_variant 拆分
  */
+
+/** 打到每条后续事件上的超级属性，方便漏斗按变体拆分 */
+export const AB_HERO_SUPER_PROPERTIES = {
+  experiment: "hero_experiment",
+  variant: "hero_variant",
+} as const;
 
 /** Cookie 名：存当前用户落在哪个变体（a | b），由 proxy 写入，页面读取 */
 export const AB_HERO_COOKIE = "northstar-ab-hero";

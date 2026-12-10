@@ -181,7 +181,7 @@
       },
       "7": {
         "title": "proxy 中的 A/B 测试",
-        "answer": "首次访问时 proxy 写入粘性 Cookie（50/50 分流），首页服务端读取后渲染 heroA 或 heroB 文案。QA 可用 ?ab=a / ?ab=b 强制变体；POST /api/ab/exposure 模拟曝光上报。"
+        "answer": "首次访问时 proxy 写入粘性 Cookie（50/50 分流），首页服务端读取后渲染 heroA 或 heroB，避免客户端换皮闪烁。曝光打 experiment_exposure，主 CTA 打 hero_cta_clicked，漏斗按 variant 拆。QA 可用 ?ab=a / ?ab=b 强制变体。"
       }
     }
   },
