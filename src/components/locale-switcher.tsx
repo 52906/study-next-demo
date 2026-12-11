@@ -13,6 +13,12 @@ export function LocaleSwitcher() {
     <Link
       href={pathname}
       locale={otherLocale}
+      onClick={() => {
+        window.posthog?.capture("locale_switched", {
+          from_locale: locale,
+          to_locale: otherLocale,
+        });
+      }}
       className="rounded-full bg-slate-100 px-3 py-1 text-slate-900"
     >
       {locale === "en" ? "中文" : "EN"}

@@ -122,6 +122,12 @@ export function CartClient() {
         </dl>
         <Link
           href="/checkout"
+          onClick={() => {
+            window.posthog?.capture("checkout_started", {
+              item_count: summary.items.length,
+              cart_total: summary.total,
+            });
+          }}
           className="mt-6 flex justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950"
         >
           {t("continueCheckout")}

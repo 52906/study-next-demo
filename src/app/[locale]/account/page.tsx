@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getDemoSession } from "@/lib/auth";
+import { PostHogIdentify } from "@/components/ab-exposure-tracker";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,15 @@ export default async function AccountPage({ params }: AccountPageProps) {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
+      <PostHogIdentify
+        userId={session.user.id}
+        properties={{
+          email: session.user.email,
+          name: session.user.name,
+          role: session.user.role,
+          tier: session.user.tier,
+        }}
+      />
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <section className="rounded-[2rem] bg-slate-950 p-8 text-white">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-200">

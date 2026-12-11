@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       source: "server",
     },
   });
-  await posthog.shutdown();
+  await posthog.shutdown(3000).catch(() => {});
 
   return NextResponse.json({
     recorded: true,

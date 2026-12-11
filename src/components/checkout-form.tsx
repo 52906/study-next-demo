@@ -37,6 +37,12 @@ export function CheckoutForm() {
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
+    window.posthog?.capture("checkout_submitted", {
+      item_count: summary.items.length,
+      cart_total: summary.total,
+      payment_mode: formData.get("paymentMode"),
+      country: formData.get("country"),
+    });
     const response = await fetch("/api/checkout", {
       method: "POST",
       body: JSON.stringify({
