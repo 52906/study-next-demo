@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
 export default function ErrorPage({
@@ -10,6 +11,11 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   const t = useTranslations("ErrorPage");
+
+  // The error boundary swallows the error before autocapture sees it.
+  useEffect(() => {
+    window.posthog?.captureException(error);
+  }, [error]);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">

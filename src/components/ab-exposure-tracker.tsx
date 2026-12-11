@@ -29,3 +29,27 @@ export function AbExposureTracker({
 
   return null;
 }
+
+/**
+ * Ties the browser's PostHog person to the signed-in user's stable id.
+ * identify() merges the anonymous history into this id and the library persists it afterwards.
+ * Uses window.posthog, the instance initialised in instrumentation-client.ts.
+ */
+export function PostHogIdentify({
+  userId,
+  properties,
+}: {
+  userId: string;
+  properties?: Record<string, unknown>;
+}) {
+  useEffect(() => {
+    const client = window.posthog;
+    if (!client || client.get_distinct_id() === userId) {
+      return;
+    }
+    client.identify(userId, properties);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
+
+  return null;
+}

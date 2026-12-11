@@ -35,6 +35,10 @@ export function AddToCartButton({ slug }: { slug: string }) {
     window.localStorage.setItem(cartKey, JSON.stringify(cart));
     window.dispatchEvent(new Event("northstar-cart-updated"));
     setAdded(true);
+    window.posthog?.capture("product_added_to_cart", {
+      product_slug: slug,
+      quantity_in_cart: current ? current.quantity : 1,
+    });
   }
 
   return (

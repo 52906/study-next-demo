@@ -42,16 +42,26 @@ function captureHeroExposure(
   });
 }
 
-posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
-  api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-  defaults: "2026-05-30",
-  loaded: () => {
-    window.posthog = posthog;
-    captureHeroExposure(posthog);
-  },
-});
+// Leave missing tokens unset and the client uninitialized rather than passing an empty key.
+const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim();
 
-window.posthog = posthog;
+if (posthogToken) {
+  posthog.init(posthogToken, {
+    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+    defaults: "2026-05-30",
+    capture_exceptions: true,
+    loaded: () => {
+      window.posthog = posthog;
+      captureHeroExposure(posthog);
+    },
+  });
+
+  window.posthog = posthog;
+} else if (process.env.NODE_ENV === "development") {
+  console.error(
+    "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
+  );
+}
 
 export function onRouterTransitionStart(url: string) {
   const pathname = new URL(url, window.location.origin).pathname;
