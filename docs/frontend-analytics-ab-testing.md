@@ -163,7 +163,7 @@ QA 强制变体：`?ab=a` 或 `?ab=b`，proxy 会覆盖 Cookie。这是验收手
 客户端事件会被 uBlock 拦。生产常用同源 reverse proxy（Next rewrite `/ingest` → PostHog）。本 Demo 没做，面试提到即可。
 
 **Q：和 Web Vitals / Sentry 什么关系？**  
-PostHog 偏产品和实验；Web Vitals 偏性能；Sentry 偏报错。高级前端要会说「指标分域，不要一个 SDK 包打天下」，但实验转化仍要埋点。
+PostHog 做产品和实验；Web Vitals 看性能；Sentry 做报错。指标分域，实验转化仍要埋点，不要塞进错误平台。
 
 ---
 
