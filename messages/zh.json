@@ -196,6 +196,13 @@
     "title": "出错了",
     "retry": "重试"
   },
+  "SentryDebugPage": {
+    "eyebrow": "Sentry 调试",
+    "title": "客户端 Sentry 测试",
+    "description": "点击下方按钮会在浏览器里抛出一个未捕获异常，用来验证客户端 Sentry 是否能正常上报。",
+    "trigger": "点击抛出未捕获异常",
+    "hint": "只在开发环境显示。点击后可能出现 Next.js 的错误浮层，这是预期行为，请到 Sentry Issues 查看事件。"
+  },
   "products": {
     "alpine-softshell-jacket": {
       "name": "Alpine 软壳夹克",

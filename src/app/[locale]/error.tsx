@@ -1,6 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import * as Sentry from "@sentry/nextjs";
+import { useEffect } from "react";
 
 export default function ErrorPage({
   error,
@@ -10,6 +12,10 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   const t = useTranslations("ErrorPage");
+
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">

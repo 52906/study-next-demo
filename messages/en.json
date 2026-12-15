@@ -196,6 +196,13 @@
     "title": "Something went wrong",
     "retry": "Try again"
   },
+  "SentryDebugPage": {
+    "eyebrow": "Sentry debug",
+    "title": "Client-side Sentry test",
+    "description": "Click the button below to throw an uncaught error in the browser and verify that the client-side Sentry SDK reports it.",
+    "trigger": "Throw an uncaught error",
+    "hint": "Only available in development. The Next.js error overlay may appear after clicking; that is expected. Check Sentry Issues for the event."
+  },
   "products": {
     "alpine-softshell-jacket": {
       "name": "Alpine Softshell Jacket",
